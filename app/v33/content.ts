@@ -29,7 +29,7 @@ export const FAQ = [
   },
   {
     q: "How much does neatr cost?",
-    a: "neatr is in early access and free while we finalize pricing — no credit card required, full access to the booking page, dispatch board, notifications, and payments. Request early access and we'll set you up. Paid plans are coming, and early businesses will get notice before anything changes. For larger teams we offer custom enterprise pricing at hello@neatr.ai.",
+    a: "Plans are based on completed visits: Starter is $99/month with 100 visits included ($1.20 per extra visit), Growth is $199/month with 250 included ($0.75 each after), and Pro is $399/month with 500 included ($0.50 each after). A visit counts once it's completed, however many cleaners worked it; pending, canceled and no-show visits don't count. There's no percentage fee on your customer payments. Request early access and we'll set you up.",
   },
   {
     q: "Do I need a credit card to start?",

@@ -64,24 +64,30 @@ const FEATURES = [
 
 const PLANS = [
   {
-    name: "Early access",
-    price: "Free trial",
-    per: "while we finalize pricing",
+    name: "Starter",
+    price: "$99",
+    per: "/ month",
+    incl: "100 completed visits included, then $1.20 each",
     tag: null as string | null,
-    items: ["Your booking page, set up for you", "Catalog + pricing setup", "Guest checkout for customers", "Dispatch, notifications & payments"],
-    cta: "Request access",
-    href: GET_ACCESS,
+    items: ["Your booking page, set up for you", "Dispatch & scheduling", "SMS & email reminders", "Card-on-file payments"],
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    per: "tailored to your operation",
-    tag: "Talk to us",
-    items: ["Unlimited providers", "Dispatch board + auto-assign", "Automated email & SMS notifications", "Payments with card on file", "Your branding on everything"],
-    cta: "Contact us",
-    href: "mailto:hello@neatr.ai",
+    name: "Growth",
+    price: "$199",
+    per: "/ month",
+    incl: "250 completed visits included, then $0.75 each",
+    tag: "Most popular",
+    items: ["Everything in Starter", "Lower per-visit rate", "Recurring bookings", "Priority support"],
   },
-];
+  {
+    name: "Pro",
+    price: "$399",
+    per: "/ month",
+    incl: "500 completed visits included, then $0.50 each",
+    tag: null,
+    items: ["Everything in Growth", "Lowest per-visit rate", "Built for multi-crew teams", "Dedicated onboarding"],
+  },
+].map((p) => ({ ...p, cta: "Request access", href: GET_ACCESS }));
 
 export default function Home() {
   const jsonLd = [
@@ -96,7 +102,7 @@ export default function Home() {
         "Online booking software for cleaning and home-service businesses: booking page, dispatch, notifications, and payments.",
       offers: {
         "@type": "Offer",
-        price: "0",
+        price: "99",
         priceCurrency: "USD",
       },
     },
@@ -269,9 +275,12 @@ export default function Home() {
         <section id="pricing" aria-labelledby="pricing-h" className="mx-auto w-full max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
           <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]/45">Pricing</p>
           <h2 id="pricing-h" className="m-0 text-[clamp(28px,4.5vw,44px)] font-bold leading-tight tracking-[-0.015em]">
-            Starts at <em style={{ fontFamily: SERIF, fontWeight: 600 }}>zero.</em>
+            Pay for the visits you <em style={{ fontFamily: SERIF, fontWeight: 600 }}>complete.</em>
           </h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 md:gap-8">
+          <p className="m-0 mt-4 max-w-[60ch] text-[15px] text-[#0A0A0A]/60">
+            One flat monthly plan with completed visits included, and a small fee per visit after that. No percentage of your customer payments.
+          </p>
+          <div className="mt-12 grid gap-6 md:grid-cols-3 md:gap-8">
             {PLANS.map((p) => (
               <div
                 key={p.name}
@@ -287,6 +296,7 @@ export default function Home() {
                   <span className="text-[40px] font-bold tracking-tight">{p.price}</span>{" "}
                   <span className={`text-[13.5px] ${p.tag ? "text-white/55" : "text-[#0A0A0A]/50"}`}>{p.per}</span>
                 </p>
+                <p className={`m-0 mt-1.5 text-[14px] ${p.tag ? "text-white/70" : "text-[#0A0A0A]/65"}`}>{p.incl}</p>
                 <ul className={`m-0 mt-6 flex list-none flex-col gap-3 p-0 text-[14.5px] ${p.tag ? "text-white/80" : "text-[#0A0A0A]/70"}`}>
                   {p.items.map((it) => (
                     <li key={it} className="flex items-start gap-2.5">
@@ -308,6 +318,9 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="m-0 mt-8 text-[13px] text-[#0A0A0A]/50">
+            A visit counts once it&apos;s completed, however many cleaners worked it. Pending, canceled and no-show visits don&apos;t count. Going over your allowance never stops you booking jobs. Prices in USD.
+          </p>
         </section>
 
         {/* ─── FAQ ─── */}
