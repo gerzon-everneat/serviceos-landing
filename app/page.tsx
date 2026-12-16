@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
 import Bg3D from "./v33/components/Bg3D";
-import LeadForm from "./v33/components/LeadForm";
+import Pricing from "./v33/components/Pricing";
 import ShowcaseVideos from "./v33/components/ShowcaseVideos";
-import { FAQ, SITE, UPLOAD_DATE, VIDEOS } from "./v33/content";
+import { FAQ, SIGNUP, SITE, UPLOAD_DATE, VIDEOS } from "./v33/content";
 
 /* Base landing page — v33: the conversion landing. Server-rendered for SEO;
-   the only client islands are the two video players. Warm paper canvas,
+   the only client islands are the video players and the pricing plan finder. Warm paper canvas,
    DM Sans + Cormorant, lime reserved for live-state and one highlight per screen. */
 
 const SANS = "var(--font-dm-sans), system-ui, sans-serif";
 const SERIF = "var(--font-cormorant), Georgia, serif";
-/* Early access: no self-serve signup for now. Every primary CTA routes to the
-   on-page lead form (#get-access); we onboard requesters personally. Existing
-   users still log in. */
-const GET_ACCESS = "#get-access";
+/* Pricing is live: every primary CTA goes to self-serve sign-up (SIGNUP, in
+   v33/content). Existing users still log in. */
 const LOGIN = "https://book.neatr.ai/auth/login";
 
 export const metadata: Metadata = {
   title: "Let customers book instantly while Neatr handles the rest",
   description:
-    "Online booking, dispatch, and payments for cleaning and home-service businesses. Join the waiting list — we're onboarding businesses personally and building your booking page with you. No credit card.",
+    "Online booking, dispatch, and payments for cleaning and home-service businesses. Sign up and your booking page can be live in minutes.",
   keywords:
     "online booking software, cleaning business software, home service booking system, service scheduling software, booking page for cleaning company, dispatch software, arrival windows",
   alternates: { canonical: SITE },
@@ -61,33 +59,6 @@ const FEATURES = [
   { t: "Automated SMS & email reminders", c: "Booking confirmations, appointment reminders, and on-my-way messages send themselves — over email and SMS." },
   { t: "Payments with card on file", c: "Cards are verified at booking and charged after the job. “No payment due today” for them, no no-show losses for you." },
 ];
-
-const PLANS = [
-  {
-    name: "Starter",
-    price: "$99",
-    per: "/ month",
-    incl: "100 completed visits included, then $1.20 each",
-    tag: null as string | null,
-    items: ["Your booking page, set up for you", "Dispatch & scheduling", "SMS & email reminders", "Card-on-file payments"],
-  },
-  {
-    name: "Growth",
-    price: "$199",
-    per: "/ month",
-    incl: "250 completed visits included, then $0.75 each",
-    tag: "Most popular",
-    items: ["Everything in Starter", "Lower per-visit rate", "Recurring bookings", "Priority support"],
-  },
-  {
-    name: "Pro",
-    price: "$399",
-    per: "/ month",
-    incl: "500 completed visits included, then $0.50 each",
-    tag: null,
-    items: ["Everything in Growth", "Lowest per-visit rate", "Built for multi-crew teams", "Dedicated onboarding"],
-  },
-].map((p) => ({ ...p, cta: "Request access", href: GET_ACCESS }));
 
 export default function Home() {
   const jsonLd = [
@@ -165,10 +136,10 @@ export default function Home() {
             Log in
           </a>
           <a
-            href={GET_ACCESS}
+            href={SIGNUP}
             className="rounded-full bg-[#0A0A0A] px-4 py-2 text-[13px] font-semibold text-white no-underline transition-opacity hover:opacity-85"
           >
-            Join waiting list
+            Sign up
           </a>
         </nav>
       </header>
@@ -191,10 +162,10 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <a
-                href={GET_ACCESS}
+                href={SIGNUP}
                 className="rounded-full bg-[#0A0A0A] px-6 py-3.5 text-[14.5px] font-semibold text-white no-underline transition-opacity hover:opacity-85"
               >
-                Join the waiting list
+                Sign up
               </a>
               <a
                 href="#how"
@@ -203,7 +174,7 @@ export default function Home() {
                 Watch the demos
               </a>
             </div>
-            <p className="mt-5 text-[13px] text-[#0A0A0A]/45">Free trial · No credit card · We set you up personally</p>
+            <p className="mt-5 text-[13px] text-[#0A0A0A]/45">Plans from $99 a month · No contract · Cancel anytime</p>
           </div>
           {/* The product IS the hero — recordings on one big stage, Attio-style */}
           <div id="how" className="mx-auto mt-14 w-full max-w-[1400px] scroll-mt-24 md:mt-16">
@@ -243,9 +214,8 @@ export default function Home() {
             How do I start taking bookings with <em style={{ fontFamily: SERIF, fontWeight: 600 }}>neatr?</em>
           </h2>
           <p className="m-0 mt-5 max-w-[68ch] text-[15.5px] leading-relaxed text-[#0A0A0A]/60">
-            Join the waiting list with your email, and we&rsquo;ll set you up personally — name your business, and your
-            booking page goes live at your own address, no credit card. The core setup takes about two minutes; the full
-            recordings on this page show it unedited.
+            Sign up at book.neatr.ai, verify your email, name your business, and your booking page is live at your own
+            address. The core setup takes about two minutes; the full recordings on this page show it unedited.
           </p>
           <ol className="mt-10 grid list-none gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -264,64 +234,15 @@ export default function Home() {
             ))}
           </ol>
           <a
-            href={GET_ACCESS}
+            href={SIGNUP}
             className="mt-10 inline-block rounded-full bg-[#0A0A0A] px-6 py-3.5 text-[14.5px] font-semibold text-white no-underline transition-opacity hover:opacity-85"
           >
-            Join the waiting list
+            Sign up
           </a>
         </section>
 
-        {/* ─── Pricing ─── */}
-        <section id="pricing" aria-labelledby="pricing-h" className="mx-auto w-full max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
-          <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]/45">Pricing</p>
-          <h2 id="pricing-h" className="m-0 text-[clamp(28px,4.5vw,44px)] font-bold leading-tight tracking-[-0.015em]">
-            Pay for the visits you <em style={{ fontFamily: SERIF, fontWeight: 600 }}>complete.</em>
-          </h2>
-          <p className="m-0 mt-4 max-w-[60ch] text-[15px] text-[#0A0A0A]/60">
-            One flat monthly plan with completed visits included, and a small fee per visit after that. No percentage of your customer payments.
-          </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3 md:gap-8">
-            {PLANS.map((p) => (
-              <div
-                key={p.name}
-                className={`flex flex-col rounded-2xl border p-7 md:p-9 ${p.tag ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-[#E7E6E1] bg-white"}`}
-              >
-                <div className="flex items-center gap-3">
-                  <h3 className="m-0 text-[17px] font-semibold">{p.name}</h3>
-                  {p.tag && (
-                    <span className="rounded-full bg-[#C8FF00] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#0A0A0A]">{p.tag}</span>
-                  )}
-                </div>
-                <p className="m-0 mt-4">
-                  <span className="text-[40px] font-bold tracking-tight">{p.price}</span>{" "}
-                  <span className={`text-[13.5px] ${p.tag ? "text-white/55" : "text-[#0A0A0A]/50"}`}>{p.per}</span>
-                </p>
-                <p className={`m-0 mt-1.5 text-[14px] ${p.tag ? "text-white/70" : "text-[#0A0A0A]/65"}`}>{p.incl}</p>
-                <ul className={`m-0 mt-6 flex list-none flex-col gap-3 p-0 text-[14.5px] ${p.tag ? "text-white/80" : "text-[#0A0A0A]/70"}`}>
-                  {p.items.map((it) => (
-                    <li key={it} className="flex items-start gap-2.5">
-                      <svg className="mt-1 shrink-0" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
-                        <path d="M2 6.2L4.8 9L10 3.4" stroke={p.tag ? "#C8FF00" : "#3A5000"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={p.href}
-                  className={`mt-8 rounded-full px-6 py-3 text-center text-[14px] font-semibold no-underline transition-opacity hover:opacity-85 ${
-                    p.tag ? "bg-[#C8FF00] text-[#0A0A0A]" : "bg-[#0A0A0A] text-white"
-                  }`}
-                >
-                  {p.cta}
-                </a>
-              </div>
-            ))}
-          </div>
-          <p className="m-0 mt-8 text-[13px] text-[#0A0A0A]/50">
-            A visit counts once it&apos;s completed, however many cleaners worked it. Pending, canceled and no-show visits don&apos;t count. Going over your allowance never stops you booking jobs. Prices in USD.
-          </p>
-        </section>
+        {/* ─── Pricing — plans, plan finder, add-ons (client island) ─── */}
+        <Pricing />
 
         {/* ─── FAQ ─── */}
         <section id="faq" aria-labelledby="faq-h" className="scroll-mt-20 border-t border-[#E7E6E1] bg-white">
@@ -346,17 +267,21 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── Closing CTA — early-access lead capture ─── */}
-        <section id="get-access" aria-labelledby="cta-h" className="scroll-mt-20 bg-[#0A0A0A]">
+        {/* ─── Closing CTA — sign up ─── */}
+        <section id="sign-up" aria-labelledby="cta-h" className="scroll-mt-20 bg-[#0A0A0A]">
           <div className="mx-auto w-full max-w-[1200px] px-5 py-24 text-center md:px-8 md:py-32">
             <h2 id="cta-h" className="mx-auto m-0 max-w-[20ch] text-[clamp(32px,5.5vw,56px)] font-semibold leading-[1.05] text-white" style={{ fontFamily: SERIF, fontStyle: "italic" }}>
-              Watch it once — then get on the list.
+              Watch it once — then run it yourself.
             </h2>
             <p className="mx-auto mt-5 max-w-[46ch] text-[15px] leading-relaxed text-white/55">
-              We{"’"}re onboarding a few businesses at a time. Leave your email and a bit about your business — we{"’"}ll set
-              you up personally.
+              Your booking page can be live before the coffee{"’"}s done, and your customers never need an account.
             </p>
-            <LeadForm />
+            <a
+              href={SIGNUP}
+              className="mt-9 inline-block rounded-full bg-[#C8FF00] px-8 py-4 text-[15px] font-bold text-[#0A0A0A] no-underline transition-opacity hover:opacity-85"
+            >
+              Sign up
+            </a>
             <p className="mt-4 text-[12.5px] text-white/35">or email hello@neatr.ai</p>
           </div>
         </section>

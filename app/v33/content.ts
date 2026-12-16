@@ -1,4 +1,5 @@
 export const SITE = "https://www.neatr.ai";
+export const SIGNUP = "https://book.neatr.ai/auth/signup";
 export const UPLOAD_DATE = "2026-07-05";
 
 /* One source of truth: the visible page and the JSON-LD must say the same thing. */
@@ -25,15 +26,15 @@ export const FAQ = [
   },
   {
     q: "How do I get started with neatr?",
-    a: "neatr is in early access. Request access with your email and a bit about your business, and we'll set you up personally. Once you're in, you name your business — that name becomes your own booking address, like sparkle-cleaning.neatr.ai, checked for availability as you type — and your booking page goes live. The core setup takes about two minutes.",
+    a: "Sign up at book.neatr.ai/auth/signup and verify your email with a one-time code (no password needed). Then you name your business — that name becomes your own booking address, like sparkle-cleaning.neatr.ai, checked for availability as you type — and your booking page goes live. The core setup takes about two minutes.",
   },
   {
     q: "How much does neatr cost?",
-    a: "Plans are based on completed visits: Starter is $99/month with 100 visits included ($1.20 per extra visit), Growth is $199/month with 250 included ($0.75 each after), and Pro is $399/month with 500 included ($0.50 each after). A visit counts once it's completed, however many cleaners worked it; pending, canceled and no-show visits don't count. There's no percentage fee on your customer payments. Request early access and we'll set you up.",
+    a: "Plans are based on completed bookings: Starter is $99/month with 100 bookings included ($1.20 per extra booking), Growth is $199/month with 250 included ($0.75 each after), and Pro is $399/month with 500 included ($0.50 each after). A booking counts once it's marked completed, however many cleaners worked it; pending, canceled and no-show bookings don't count. There's no percentage fee on your customer payments. Prices are in USD, billed monthly.",
   },
   {
     q: "Do I need a credit card to start?",
-    a: "No. Early access requires no credit card — request access with just your email, and we'll set you up: your services, your booking page, your own address. You only ever add payment details when you choose a paid plan later.",
+    a: "Not to create your account. You sign up with just your email and a one-time code, then set up your services and your booking page at your own address. Plans are billed monthly, in advance.",
   },
 ];
 
