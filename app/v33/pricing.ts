@@ -18,6 +18,9 @@ export const PLANS: Plan[] = [
 ];
 
 export const MAX = 600;
+// SMS add-on, per outgoing 160-character segment. Set to cover the more expensive provider
+// (Twilio ~$0.0125 a segment; Telnyx ~$0.009), so it holds 50%+ margin on either.
+export const SMS_PER_TEXT = "$0.025";
 
 export const cost = (p: PlanCore, n: number) => p.base + Math.max(0, n - p.incl) * p.rate; // cents
 

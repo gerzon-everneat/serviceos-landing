@@ -1,7 +1,8 @@
 // Self-check for the pricing math. Loads the SAME module the page runs (app/v33/pricing.ts).
 // Run: npm test   (Node 22.18+ strips the TypeScript types natively; no test framework.)
 import assert from "node:assert/strict";
-import { PLANS, MAX, cost, best, switches, zones, fitLine, money, perBooking, legend, overLine, ratesText } from "../app/v33/pricing.ts";
+import { readFileSync } from "node:fs";
+import { PLANS, MAX, cost, best, switches, zones, fitLine, money, perBooking, legend, overLine, ratesText, SMS_PER_TEXT } from "../app/v33/pricing.ts";
 
 const plan = (name, base, incl, rate) => ({ name, base, incl, rate });
 let n = 0;
@@ -64,6 +65,12 @@ t("perBooking: 600 -> $0.83, 120 -> $0.99, 305 -> $1.00 (rounds, not floors), 0 
   assert.equal(perBooking(cost(best(cur, 600), 600), 600), "$0.83");
   assert.equal(perBooking(cost(best(cur, 120), 120), 120), "$0.99");
   assert.equal(perBooking(9900, 0), null);
+});
+
+t("SMS per text is $0.025 and the card renders it", () => {
+  assert.equal(SMS_PER_TEXT, "$0.025");
+  const src = readFileSync(new URL("../app/v33/components/Pricing.tsx", import.meta.url), "utf8");
+  assert.match(src, /<b>Per text<\/b>.*<strong>\{SMS_PER_TEXT\}<\/strong>/);
 });
 
 console.log(process.exitCode ? "\nFAILED" : `\nall ${n} checks passed`);
