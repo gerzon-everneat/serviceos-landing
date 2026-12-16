@@ -60,7 +60,8 @@ export default function Pricing() {
   }, [x]);
 
   return (
-    <section id="pricing" aria-labelledby="pricing-h" className="mx-auto w-full max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
+    // px-5 at every width (the other sections use md:px-8): the add-on cards need the full 1160px to sit three across.
+    <section id="pricing" aria-labelledby="pricing-h" className="mx-auto w-full max-w-[1200px] scroll-mt-20 px-5 py-20 md:py-28">
       <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]/45">Pricing</p>
       <h2 id="pricing-h">
         Booking software priced by the bookings you <em>complete.</em>
