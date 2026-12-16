@@ -6,7 +6,7 @@
 #pricing em{font-family:var(--font-cormorant),Georgia,serif;font-weight:600}
 #pricing h3{font-weight:700}
 #pricing .lead{color:var(--mut);max-width:58ch;margin:16px 0 0;font-size:17px}
-#pricing .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:48px}
+#pricing .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;margin-top:48px}
 #pricing .plan{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .18s,border-color .18s,box-shadow .18s}
 #pricing .plan.mid{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
 #pricing .plan.on{box-shadow:0 0 0 3px var(--lime)}
@@ -41,9 +41,9 @@
 #pricing .ans span{opacity:.8}
 #pricing svg{width:100%;height:345px;display:block;overflow:visible}
 #pricing svg text{font:12px var(--font-dm-sans),sans-serif;fill:#0A0A0A99}
-#pricing .addon{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+#pricing .addon{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));align-items:center}
 #pricing .addon p{margin:8px 0 0;color:var(--mut)}
-#pricing .mins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#pricing .mins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
 #pricing .mins div{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:2px;grid-template-rows:auto 1fr auto}
 #pricing .mins b{font-size:18px}
 #pricing .mins span{font-size:14px;color:var(--mut)}
