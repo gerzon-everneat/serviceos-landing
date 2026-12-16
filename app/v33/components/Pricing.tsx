@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SIGNUP } from "../content";
-import { MAX, PLANS, best, cost, fitLine, legend, money, overLine, perBooking, ratesText, switches, zones } from "../pricing";
+import { MAX, PLANS, best, cost, fitLine, legend, money, overLine, perBooking, SMS_PER_TEXT, ratesText, switches, zones } from "../pricing";
 import "./pricing.css";
 
 /* Pricing section: plan cards, the plan finder (slider, answer box, chart), add-ons and terms.
@@ -135,7 +135,7 @@ export default function Pricing() {
         <div className="mins">
           <div><b>Setup</b><span>Your local number + US carrier registration</span><strong>$59 one-time</strong></div>
           <div><b>Monthly</b><span>Keeps your number active</span><strong>$29 / month</strong></div>
-          <div><b>Per text</b><span>Per 160-character segment, outgoing only</span><strong>$0.02</strong></div>
+          <div><b>Per text</b><span>Per 160-character segment, outgoing only</span><strong>{SMS_PER_TEXT}</strong></div>
           <p className="fine">Longer texts count as 2 or more segments; emoji or accented letters shorten a segment to 70 characters. Incoming texts aren&apos;t charged.</p>
         </div>
       </div>
