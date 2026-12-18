@@ -7,7 +7,7 @@ import { VIDEOS } from "../content";
    pill tabs to switch clips, auto-advance when a clip ends. Plays only while
    in view; honors prefers-reduced-motion. No zoom/scale effects anywhere. */
 
-const TITLES = ["Set up your operations", "Form builder", "Customers book themselves"];
+const TITLES = ["Control Center", "Form builder", "Customers book themselves"];
 
 export default function ShowcaseVideos() {
   const [active, setActive] = useState(0);
@@ -75,13 +75,12 @@ export default function ShowcaseVideos() {
             <span className="h-2 w-2 rounded-full bg-[#0A0A0A]/15" />
             <span className="h-2 w-2 rounded-full bg-[#0A0A0A]/15" />
             <span className="h-2 w-2 rounded-full bg-[#0A0A0A]/15" />
-            <span className="ml-2 truncate font-sans text-xs text-[#0A0A0A]/45">{TITLES[active]} — real recording, unedited</span>
+            <span className="ml-2 truncate font-sans text-xs text-[#0A0A0A]/45">{TITLES[active]} · demo company, real recording</span>
             <span className="ml-auto font-sans text-xs text-[#0A0A0A]/30">{v.time}</span>
           </div>
           <video
             key={v.key}
             ref={videoRef}
-            src={v.src}
             poster={v.poster}
             muted
             playsInline
@@ -113,7 +112,11 @@ export default function ShowcaseVideos() {
               if (el.paused) el.play().catch(() => {});
               else el.pause();
             }}
-          />
+          >
+            {/* WebM first (lighter); MP4 only for browsers that cannot play it */}
+            <source src={v.webm} type="video/webm" />
+            <source src={v.src} type="video/mp4" />
+          </video>
         </div>
         <figcaption className="mt-3 flex items-center gap-2.5 px-1 font-sans text-[13px] text-[#0A0A0A]/60">
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8FF00]" aria-hidden />
