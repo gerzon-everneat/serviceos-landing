@@ -24,18 +24,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: "neatr — Bookings in. Jobs dispatched. You just grow.",
     description:
-      "Real recordings of the live product: set up operations in 1:42, customize your booking form in 49 seconds, and watch a customer book in 1:04.",
+      "Real recordings of the live product: see the Control Center, customize your booking form, and watch a customer book.",
     url: SITE,
     siteName: "neatr",
     type: "website",
     locale: "en_US",
-    images: [{ url: `https://cdn.neatr.ai/assets/videos/poster-03.jpg`, width: 1600, height: 900, alt: "A customer booking a cleaning on neatr" }],
+    images: [{ url: `https://cdn.neatr.ai/assets/videos/poster-07.jpg`, width: 1600, height: 900, alt: "A customer booking a cleaning on neatr" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "neatr — Bookings in. Jobs dispatched. You just grow.",
     description: "Real recordings of the live product — from sign-up to a paid booking.",
-    images: [`https://cdn.neatr.ai/assets/videos/poster-03.jpg`],
+    images: [`https://cdn.neatr.ai/assets/videos/poster-07.jpg`],
   },
   robots: { index: true, follow: true },
 };
@@ -221,7 +221,7 @@ export default function Home() {
             {[
               { t: "Create your account", c: "Enter your email and confirm a one-time code — no password to invent, no credit card." },
               { t: "Name your business", c: "Your business name becomes your booking address, like sparkle-cleaning.neatr.ai — availability checked as you type." },
-              { t: "Set services & pricing", c: "Categories, services, sizes, and rates. The unedited recording above does it in 1 minute 42 seconds." },
+              { t: "Set services & pricing", c: "Categories, services, sizes, and rates, set up once in your admin." },
               { t: "Share your booking page", c: "Put the link on your website, Google profile, or socials. Customers book as guests in about a minute." },
             ].map((s, i) => (
               <li key={s.t}>
