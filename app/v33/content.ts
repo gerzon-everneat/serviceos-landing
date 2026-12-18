@@ -47,7 +47,7 @@ export const VIDEOS = [
     description: "Screen recording on a demo company: the Control Center shows who needs you now, who is on site, and every request with its full record, on a timeline, a map and a table.",
     webm: "https://cdn.neatr.ai/assets/videos/05-control-center.webm",
     src: "https://cdn.neatr.ai/assets/videos/05-control-center.mp4",
-    poster: "https://cdn.neatr.ai/assets/videos/poster-05.jpg",
+    poster: "https://cdn.neatr.ai/assets/images/poster-05.jpg",
     duration: "PT48S",
   },
   {
@@ -58,7 +58,7 @@ export const VIDEOS = [
     description: "Screen recording on a demo company: an owner adds a custom question to the booking form, drags it into place, and publishes — then a customer answers it on the live form and the quote updates.",
     webm: "https://cdn.neatr.ai/assets/videos/06-form-builder-demo.webm",
     src: "https://cdn.neatr.ai/assets/videos/06-form-builder-demo.mp4",
-    poster: "https://cdn.neatr.ai/assets/videos/poster-06.jpg",
+    poster: "https://cdn.neatr.ai/assets/images/poster-06.jpg",
     duration: "PT1M10S",
   },
   {
@@ -69,7 +69,7 @@ export const VIDEOS = [
     description: "Screen recording on a demo company: a guest customer checks their ZIP, picks a service and arrival window, and gets a confirmed booking.",
     webm: "https://cdn.neatr.ai/assets/videos/07-customer-booking-demo.webm",
     src: "https://cdn.neatr.ai/assets/videos/07-customer-booking-demo.mp4",
-    poster: "https://cdn.neatr.ai/assets/videos/poster-07.jpg",
+    poster: "https://cdn.neatr.ai/assets/images/poster-07.jpg",
     duration: "PT1M3S",
   },
 ];
